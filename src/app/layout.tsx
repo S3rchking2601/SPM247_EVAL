@@ -5,8 +5,8 @@ import './globals.css';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'SPM247 Evaluaciones - VPM Solutions',
-  description: 'Sistema de Evaluación de Desempeño de Empleados - VPM Solutions Platform',
+  title: 'SPM247 Evaluations - VPM Solutions',
+  description: 'Employee Performance Evaluation System - VPM Solutions Platform',
 };
 
 export default function RootLayout({
@@ -15,7 +15,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es">
+    <html lang="en">
       <body className={inter.className}>{children}</body>
     </html>
   );

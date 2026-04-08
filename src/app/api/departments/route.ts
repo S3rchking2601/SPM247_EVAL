@@ -15,10 +15,10 @@ export async function GET() {
 
     return NextResponse.json(departments);
   } catch (error: any) {
-    if (error.message === 'No autorizado') {
-      return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
+    if (error.message === 'Unauthorized') {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
-    return NextResponse.json({ error: 'Error interno' }, { status: 500 });
+    return NextResponse.json({ error: 'Internal error' }, { status: 500 });
   }
 }
 
@@ -29,7 +29,7 @@ export async function POST(request: NextRequest) {
     const { name, description } = await request.json();
 
     if (!name) {
-      return NextResponse.json({ error: 'El nombre es requerido' }, { status: 400 });
+      return NextResponse.json({ error: 'Name is required' }, { status: 400 });
     }
 
     const department = await prisma.department.create({
@@ -38,9 +38,9 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json(department, { status: 201 });
   } catch (error: any) {
-    if (error.message === 'No autorizado' || error.message === 'Permisos insuficientes') {
+    if (error.message === 'Unauthorized' || error.message === 'Insufficient permissions') {
       return NextResponse.json({ error: error.message }, { status: 403 });
     }
-    return NextResponse.json({ error: 'Error interno' }, { status: 500 });
+    return NextResponse.json({ error: 'Internal error' }, { status: 500 });
   }
 }

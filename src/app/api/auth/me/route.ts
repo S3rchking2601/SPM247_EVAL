@@ -5,19 +5,19 @@ export async function GET() {
   try {
     const session = await getSession();
     if (!session) {
-      return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
     return NextResponse.json({ user: session });
   } catch {
-    return NextResponse.json({ error: 'Error interno' }, { status: 500 });
+    return NextResponse.json({ error: 'Internal error' }, { status: 500 });
   }
 }
 
 export async function DELETE() {
   try {
     await clearSession();
-    return NextResponse.json({ message: 'Sesión cerrada' });
+    return NextResponse.json({ message: 'Session closed' });
   } catch {
-    return NextResponse.json({ error: 'Error al cerrar sesión' }, { status: 500 });
+    return NextResponse.json({ error: 'Error closing session' }, { status: 500 });
   }
 }

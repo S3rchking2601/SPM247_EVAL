@@ -34,10 +34,10 @@ export async function GET() {
 
     return NextResponse.json(evaluations);
   } catch (error: any) {
-    if (error.message === 'No autorizado') {
-      return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
+    if (error.message === 'Unauthorized') {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
-    return NextResponse.json({ error: 'Error interno' }, { status: 500 });
+    return NextResponse.json({ error: 'Internal error' }, { status: 500 });
   }
 }
 
@@ -49,12 +49,12 @@ export async function POST(request: NextRequest) {
 
     if (!evaluatedId || !periodId) {
       return NextResponse.json(
-        { error: 'Empleado evaluado y periodo son requeridos' },
+        { error: 'Evaluated employee and period are required' },
         { status: 400 }
       );
     }
 
-    // Calcular puntuación general ponderada
+    // Calculate weighted overall score
     let overallScore: number | undefined;
     if (scores && scores.length > 0) {
       let totalWeight = 0;
@@ -103,10 +103,10 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json(evaluation, { status: 201 });
   } catch (error: any) {
-    if (error.message === 'No autorizado') {
-      return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
+    if (error.message === 'Unauthorized') {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
-    console.error('Error creando evaluación:', error);
-    return NextResponse.json({ error: 'Error interno' }, { status: 500 });
+    console.error('Error creating evaluation:', error);
+    return NextResponse.json({ error: 'Internal error' }, { status: 500 });
   }
 }

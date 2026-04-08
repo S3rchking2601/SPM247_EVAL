@@ -1,16 +1,16 @@
 # ==========================================
-# Dockerfile - SPM247 Evaluaciones
+# Dockerfile - SPM247 Evaluations
 # VPM Solutions Platform
 # ==========================================
 
-# Etapa 1: Dependencias
+# Stage 1: Dependencies
 FROM node:20-alpine AS deps
 RUN apk add --no-cache libc6-compat
 WORKDIR /app
 COPY package.json package-lock.json* ./
 RUN npm ci --only=production
 
-# Etapa 2: Build
+# Stage 2: Build
 FROM node:20-alpine AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
@@ -21,7 +21,7 @@ ENV NEXT_TELEMETRY_DISABLED 1
 RUN npx prisma generate
 RUN npm run build
 
-# Etapa 3: Runner
+# Stage 3: Runner
 FROM node:20-alpine AS runner
 WORKDIR /app
 

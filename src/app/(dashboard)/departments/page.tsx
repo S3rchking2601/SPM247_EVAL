@@ -7,7 +7,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Plus, Building2 } from 'lucide-react';
 import type { Department } from '@/types';
 
-export default function DepartamentosPage() {
+export default function DepartmentsPage() {
   const [departments, setDepartments] = useState<Department[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -20,31 +20,31 @@ export default function DepartamentosPage() {
   }, []);
 
   if (loading) {
-    return <div className="flex items-center justify-center h-64"><div className="text-muted-foreground">Cargando...</div></div>;
+    return <div className="flex items-center justify-center h-64"><div className="text-muted-foreground">Loading...</div></div>;
   }
 
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight">Departamentos</h2>
-          <p className="text-muted-foreground">Gestión de departamentos de la empresa</p>
+          <h2 className="text-3xl font-bold tracking-tight">Departments</h2>
+          <p className="text-muted-foreground">Company department management</p>
         </div>
-        <Button><Plus className="mr-2 h-4 w-4" /> Nuevo Departamento</Button>
+        <Button><Plus className="mr-2 h-4 w-4" /> New Department</Button>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle>Lista de Departamentos</CardTitle>
-          <CardDescription>Departamentos registrados en el sistema</CardDescription>
+          <CardTitle>Department List</CardTitle>
+          <CardDescription>Departments registered in the system</CardDescription>
         </CardHeader>
         <CardContent>
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Nombre</TableHead>
-                <TableHead>Descripción</TableHead>
-                <TableHead>Empleados</TableHead>
+                <TableHead>Name</TableHead>
+                <TableHead>Description</TableHead>
+                <TableHead>Employees</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>

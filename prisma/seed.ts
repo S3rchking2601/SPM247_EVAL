@@ -1,6 +1,6 @@
 // ==========================================
-// Script de Semilla (Seed) de Base de Datos
-// SPM247 Evaluaciones - VPM Solutions
+// Database Seed Script
+// SPM247 Evaluations - VPM Solutions
 // ==========================================
 
 import { PrismaClient, Role } from '@prisma/client';
@@ -9,40 +9,40 @@ import * as bcrypt from 'bcryptjs';
 const prisma = new PrismaClient();
 
 async function main() {
-  console.log('🌱 Iniciando seed de la base de datos...');
+  console.log('🌱 Starting database seed...');
 
-  // Crear departamentos
+  // Create departments
   const departments = await Promise.all([
     prisma.department.upsert({
-      where: { name: 'Tecnología' },
+      where: { name: 'Technology' },
       update: {},
-      create: { name: 'Tecnología', description: 'Departamento de Tecnología e Informática' },
+      create: { name: 'Technology', description: 'Technology and IT Department' },
     }),
     prisma.department.upsert({
-      where: { name: 'Recursos Humanos' },
+      where: { name: 'Human Resources' },
       update: {},
-      create: { name: 'Recursos Humanos', description: 'Departamento de Gestión de Talento Humano' },
+      create: { name: 'Human Resources', description: 'Talent Management Department' },
     }),
     prisma.department.upsert({
-      where: { name: 'Operaciones' },
+      where: { name: 'Operations' },
       update: {},
-      create: { name: 'Operaciones', description: 'Departamento de Operaciones y Logística' },
+      create: { name: 'Operations', description: 'Operations and Logistics Department' },
     }),
     prisma.department.upsert({
-      where: { name: 'Ventas' },
+      where: { name: 'Sales' },
       update: {},
-      create: { name: 'Ventas', description: 'Departamento de Ventas y Comercialización' },
+      create: { name: 'Sales', description: 'Sales and Marketing Department' },
     }),
     prisma.department.upsert({
-      where: { name: 'Administración' },
+      where: { name: 'Administration' },
       update: {},
-      create: { name: 'Administración', description: 'Departamento de Administración General' },
+      create: { name: 'Administration', description: 'General Administration Department' },
     }),
   ]);
 
-  console.log(`✅ ${departments.length} departamentos creados`);
+  console.log(`✅ ${departments.length} departments created`);
 
-  // Crear usuario administrador
+  // Create administrator user
   const hashedPassword = await bcrypt.hash('Admin123!', 12);
   const admin = await prisma.user.upsert({
     where: { email: 'admin@vpmsolutions.com' },
@@ -50,27 +50,27 @@ async function main() {
     create: {
       email: 'admin@vpmsolutions.com',
       password: hashedPassword,
-      name: 'Administrador del Sistema',
+      name: 'System Administrator',
       role: Role.ADMIN,
-      position: 'Administrador',
+      position: 'Administrator',
       departmentId: departments[1].id,
     },
   });
 
-  console.log(`✅ Usuario administrador creado: ${admin.email}`);
+  console.log(`✅ Administrator user created: ${admin.email}`);
 
-  // Crear criterios de evaluación generales
+  // Create general evaluation criteria
   const criteriaData = [
-    { name: 'Calidad del Trabajo', description: 'Precisión, minuciosidad y aceptabilidad del trabajo realizado', category: 'Desempeño', weight: 1.5 },
-    { name: 'Productividad', description: 'Cantidad y eficiencia del trabajo producido en un período específico', category: 'Desempeño', weight: 1.5 },
-    { name: 'Conocimiento del Puesto', description: 'Habilidades prácticas/técnicas e información usada en el trabajo', category: 'Competencias', weight: 1.0 },
-    { name: 'Confiabilidad', description: 'Grado en que se puede contar con el empleado para cumplir sus tareas', category: 'Competencias', weight: 1.0 },
-    { name: 'Asistencia y Puntualidad', description: 'Cumplimiento del horario y presencia constante', category: 'Disciplina', weight: 1.0 },
-    { name: 'Trabajo en Equipo', description: 'Capacidad de colaborar efectivamente con compañeros', category: 'Habilidades Blandas', weight: 1.2 },
-    { name: 'Comunicación', description: 'Capacidad de expresar ideas y escuchar efectivamente', category: 'Habilidades Blandas', weight: 1.0 },
-    { name: 'Iniciativa', description: 'Disposición para actuar y asumir oportunidades proactivamente', category: 'Liderazgo', weight: 1.0 },
-    { name: 'Resolución de Problemas', description: 'Capacidad de identificar y resolver problemas eficientemente', category: 'Liderazgo', weight: 1.2 },
-    { name: 'Adaptabilidad', description: 'Capacidad de ajustarse a cambios en el entorno laboral', category: 'Habilidades Blandas', weight: 1.0 },
+    { name: 'Work Quality', description: 'Accuracy, thoroughness, and acceptability of work performed', category: 'Performance', weight: 1.5 },
+    { name: 'Productivity', description: 'Quantity and efficiency of work produced in a specific period', category: 'Performance', weight: 1.5 },
+    { name: 'Job Knowledge', description: 'Practical/technical skills and information used on the job', category: 'Competencies', weight: 1.0 },
+    { name: 'Reliability', description: 'Degree to which the employee can be counted on to fulfill their tasks', category: 'Competencies', weight: 1.0 },
+    { name: 'Attendance & Punctuality', description: 'Schedule compliance and consistent presence', category: 'Discipline', weight: 1.0 },
+    { name: 'Teamwork', description: 'Ability to collaborate effectively with colleagues', category: 'Soft Skills', weight: 1.2 },
+    { name: 'Communication', description: 'Ability to express ideas and listen effectively', category: 'Soft Skills', weight: 1.0 },
+    { name: 'Initiative', description: 'Willingness to act and proactively pursue opportunities', category: 'Leadership', weight: 1.0 },
+    { name: 'Problem Solving', description: 'Ability to identify and resolve problems efficiently', category: 'Leadership', weight: 1.2 },
+    { name: 'Adaptability', description: 'Ability to adjust to changes in the work environment', category: 'Soft Skills', weight: 1.0 },
   ];
 
   for (const criteria of criteriaData) {
@@ -79,21 +79,21 @@ async function main() {
     });
   }
 
-  console.log(`✅ ${criteriaData.length} criterios de evaluación creados`);
+  console.log(`✅ ${criteriaData.length} evaluation criteria created`);
 
-  // Crear periodo de evaluación activo
+  // Create active evaluation period
   const period = await prisma.evaluationPeriod.create({
     data: {
-      name: 'Evaluación Primer Semestre 2026',
-      description: 'Periodo de evaluación correspondiente al primer semestre del año 2026',
+      name: 'First Semester 2026 Evaluation',
+      description: 'Evaluation period for the first semester of 2026',
       startDate: new Date('2026-01-01'),
       endDate: new Date('2026-06-30'),
       active: true,
     },
   });
 
-  console.log(`✅ Periodo de evaluación creado: ${period.name}`);
-  console.log('🎉 Seed completado exitosamente');
+  console.log(`✅ Evaluation period created: ${period.name}`);
+  console.log('🎉 Seed completed successfully');
 }
 
 main()
@@ -101,7 +101,7 @@ main()
     await prisma.$disconnect();
   })
   .catch(async (e) => {
-    console.error('❌ Error en seed:', e);
+    console.error('❌ Seed error:', e);
     await prisma.$disconnect();
     process.exit(1);
   });

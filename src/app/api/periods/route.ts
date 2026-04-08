@@ -12,10 +12,10 @@ export async function GET() {
 
     return NextResponse.json(periods);
   } catch (error: any) {
-    if (error.message === 'No autorizado') {
-      return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
+    if (error.message === 'Unauthorized') {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
-    return NextResponse.json({ error: 'Error interno' }, { status: 500 });
+    return NextResponse.json({ error: 'Internal error' }, { status: 500 });
   }
 }
 
@@ -27,7 +27,7 @@ export async function POST(request: NextRequest) {
 
     if (!name || !startDate || !endDate) {
       return NextResponse.json(
-        { error: 'Nombre, fecha inicio y fecha fin son requeridos' },
+        { error: 'Name, start date, and end date are required' },
         { status: 400 }
       );
     }
@@ -43,9 +43,9 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json(period, { status: 201 });
   } catch (error: any) {
-    if (error.message === 'No autorizado' || error.message === 'Permisos insuficientes') {
+    if (error.message === 'Unauthorized' || error.message === 'Insufficient permissions') {
       return NextResponse.json({ error: error.message }, { status: 403 });
     }
-    return NextResponse.json({ error: 'Error interno' }, { status: 500 });
+    return NextResponse.json({ error: 'Internal error' }, { status: 500 });
   }
 }

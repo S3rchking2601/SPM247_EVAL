@@ -45,7 +45,7 @@ export async function setSessionCookie(token: string) {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
     sameSite: 'lax',
-    maxAge: 60 * 60 * 8, // 8 horas
+    maxAge: 60 * 60 * 8, // 8 hours
     path: '/',
   });
 }
@@ -58,7 +58,7 @@ export async function clearSession() {
 export async function requireAuth(): Promise<SessionUser> {
   const session = await getSession();
   if (!session) {
-    throw new Error('No autorizado');
+    throw new Error('Unauthorized');
   }
   return session;
 }
@@ -66,7 +66,7 @@ export async function requireAuth(): Promise<SessionUser> {
 export async function requireRole(roles: string[]): Promise<SessionUser> {
   const session = await requireAuth();
   if (!roles.includes(session.role)) {
-    throw new Error('Permisos insuficientes');
+    throw new Error('Insufficient permissions');
   }
   return session;
 }

@@ -6,17 +6,17 @@ const publicPaths = ['/login', '/api/auth/login'];
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // Permitir acceso a rutas públicas
+  // Allow access to public routes
   if (publicPaths.some((path) => pathname.startsWith(path))) {
     return NextResponse.next();
   }
 
-  // Permitir archivos estáticos
+  // Allow static files
   if (pathname.startsWith('/_next') || pathname.startsWith('/favicon') || pathname.includes('.')) {
     return NextResponse.next();
   }
 
-  // Verificar token de sesión
+  // Verify session token
   const token = request.cookies.get('spm247_session')?.value;
   if (!token) {
     return NextResponse.redirect(new URL('/login', request.url));

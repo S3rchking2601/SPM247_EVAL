@@ -8,7 +8,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Plus, ListChecks } from 'lucide-react';
 import type { EvaluationCriteria } from '@/types';
 
-export default function CriteriosPage() {
+export default function CriteriaPage() {
   const [criteria, setCriteria] = useState<EvaluationCriteria[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -21,36 +21,36 @@ export default function CriteriosPage() {
   }, []);
 
   if (loading) {
-    return <div className="flex items-center justify-center h-64"><div className="text-muted-foreground">Cargando...</div></div>;
+    return <div className="flex items-center justify-center h-64"><div className="text-muted-foreground">Loading...</div></div>;
   }
 
-  // Agrupar por categoría
+  // Group by category
   const categories = [...new Set(criteria.map((c) => c.category))];
 
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight">Criterios de Evaluación</h2>
-          <p className="text-muted-foreground">Define los criterios para evaluar a los empleados</p>
+          <h2 className="text-3xl font-bold tracking-tight">Evaluation Criteria</h2>
+          <p className="text-muted-foreground">Define the criteria for evaluating employees</p>
         </div>
-        <Button><Plus className="mr-2 h-4 w-4" /> Nuevo Criterio</Button>
+        <Button><Plus className="mr-2 h-4 w-4" /> New Criterion</Button>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle>Criterios Activos</CardTitle>
-          <CardDescription>{criteria.length} criterios en {categories.length} categorías</CardDescription>
+          <CardTitle>Active Criteria</CardTitle>
+          <CardDescription>{criteria.length} criteria in {categories.length} categories</CardDescription>
         </CardHeader>
         <CardContent>
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Criterio</TableHead>
-                <TableHead>Categoría</TableHead>
-                <TableHead>Descripción</TableHead>
-                <TableHead>Peso</TableHead>
-                <TableHead>Puntuación Máx.</TableHead>
+                <TableHead>Criterion</TableHead>
+                <TableHead>Category</TableHead>
+                <TableHead>Description</TableHead>
+                <TableHead>Weight</TableHead>
+                <TableHead>Max Score</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>

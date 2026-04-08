@@ -17,12 +17,12 @@ import {
 import { Button } from '@/components/ui/button';
 
 const navigation = [
-  { name: 'Evaluaciones', href: '/evaluaciones', icon: ClipboardCheck },
-  { name: 'Empleados', href: '/empleados', icon: Users },
-  { name: 'Departamentos', href: '/departamentos', icon: Building2 },
-  { name: 'Períodos', href: '/periodos', icon: Calendar },
-  { name: 'Criterios', href: '/criterios', icon: ListChecks },
-  { name: 'Reportes', href: '/reportes', icon: BarChart3 },
+  { name: 'Evaluations', href: '/evaluations', icon: ClipboardCheck },
+  { name: 'Employees', href: '/employees', icon: Users },
+  { name: 'Departments', href: '/departments', icon: Building2 },
+  { name: 'Periods', href: '/periods', icon: Calendar },
+  { name: 'Criteria', href: '/criteria', icon: ListChecks },
+  { name: 'Reports', href: '/reports', icon: BarChart3 },
 ];
 
 export function Sidebar() {
@@ -44,7 +44,7 @@ export function Sidebar() {
           </div>
           <div>
             <h1 className="text-sm font-bold">SPM247</h1>
-            <p className="text-xs text-slate-400">Evaluaciones</p>
+            <p className="text-xs text-slate-400">Evaluations</p>
           </div>
         </div>
       </div>
@@ -77,7 +77,7 @@ export function Sidebar() {
           onClick={handleLogout}
         >
           <LogOut className="h-5 w-5" />
-          Cerrar Sesión
+          Log Out
         </Button>
       </div>
     </div>

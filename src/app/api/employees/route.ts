@@ -27,10 +27,10 @@ export async function GET() {
 
     return NextResponse.json(employees);
   } catch (error: any) {
-    if (error.message === 'No autorizado') {
-      return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
+    if (error.message === 'Unauthorized') {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
-    return NextResponse.json({ error: 'Error interno' }, { status: 500 });
+    return NextResponse.json({ error: 'Internal error' }, { status: 500 });
   }
 }
 
@@ -43,7 +43,7 @@ export async function POST(request: NextRequest) {
 
     if (!email || !password || !name) {
       return NextResponse.json(
-        { error: 'Nombre, correo y contraseña son requeridos' },
+        { error: 'Name, email, and password are required' },
         { status: 400 }
       );
     }
@@ -51,7 +51,7 @@ export async function POST(request: NextRequest) {
     const existing = await prisma.user.findUnique({ where: { email } });
     if (existing) {
       return NextResponse.json(
-        { error: 'El correo ya está registrado' },
+        { error: 'Email is already registered' },
         { status: 409 }
       );
     }
@@ -79,9 +79,9 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json(user, { status: 201 });
   } catch (error: any) {
-    if (error.message === 'No autorizado' || error.message === 'Permisos insuficientes') {
+    if (error.message === 'Unauthorized' || error.message === 'Insufficient permissions') {
       return NextResponse.json({ error: error.message }, { status: 403 });
     }
-    return NextResponse.json({ error: 'Error interno' }, { status: 500 });
+    return NextResponse.json({ error: 'Internal error' }, { status: 500 });
   }
 }

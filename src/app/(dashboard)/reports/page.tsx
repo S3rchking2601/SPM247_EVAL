@@ -6,7 +6,7 @@ import { BarChart3, TrendingUp, Users, Award } from 'lucide-react';
 import { formatScore, getScoreColor, getScoreLabel } from '@/lib/utils';
 import type { DashboardStats } from '@/types';
 
-export default function ReportesPage() {
+export default function ReportsPage() {
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -19,44 +19,44 @@ export default function ReportesPage() {
   }, []);
 
   if (loading) {
-    return <div className="flex items-center justify-center h-64"><div className="text-muted-foreground">Cargando...</div></div>;
+    return <div className="flex items-center justify-center h-64"><div className="text-muted-foreground">Loading...</div></div>;
   }
 
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-3xl font-bold tracking-tight">Reportes y Estadísticas</h2>
-        <p className="text-muted-foreground">Resumen general del sistema de evaluaciones</p>
+        <h2 className="text-3xl font-bold tracking-tight">Reports & Statistics</h2>
+        <p className="text-muted-foreground">General overview of the evaluation system</p>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Empleados</CardTitle>
+            <CardTitle className="text-sm font-medium">Total Employees</CardTitle>
             <Users className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{stats?.totalEmployees || 0}</div>
-            <p className="text-xs text-muted-foreground">Empleados activos en el sistema</p>
+            <p className="text-xs text-muted-foreground">Active employees in the system</p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Evaluaciones Totales</CardTitle>
+            <CardTitle className="text-sm font-medium">Total Evaluations</CardTitle>
             <BarChart3 className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{stats?.totalEvaluations || 0}</div>
             <p className="text-xs text-muted-foreground">
-              {stats?.completedEvaluations || 0} completadas, {stats?.pendingEvaluations || 0} pendientes
+              {stats?.completedEvaluations || 0} completed, {stats?.pendingEvaluations || 0} pending
             </p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Promedio General</CardTitle>
+            <CardTitle className="text-sm font-medium">Overall Average</CardTitle>
             <TrendingUp className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -69,24 +69,24 @@ export default function ReportesPage() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Período Activo</CardTitle>
+            <CardTitle className="text-sm font-medium">Active Period</CardTitle>
             <Award className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-lg font-bold">{stats?.activePeriod?.name || 'Sin período activo'}</div>
+            <div className="text-lg font-bold">{stats?.activePeriod?.name || 'No active period'}</div>
           </CardContent>
         </Card>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle>Información del Reporte</CardTitle>
-          <CardDescription>Para generar reportes detallados, primero asegúrese de tener evaluaciones completadas en el sistema.</CardDescription>
+          <CardTitle>Report Information</CardTitle>
+          <CardDescription>To generate detailed reports, please ensure there are completed evaluations in the system.</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="text-center py-10 text-muted-foreground">
             <BarChart3 className="mx-auto h-12 w-12 mb-4" />
-            <p>Los gráficos detallados se mostrarán cuando haya evaluaciones completadas.</p>
+            <p>Detailed charts will be displayed once there are completed evaluations.</p>
           </div>
         </CardContent>
       </Card>

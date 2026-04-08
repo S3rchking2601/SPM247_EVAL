@@ -1,19 +1,19 @@
 # ==========================================
-# Docker Compose - SPM247 Evaluaciones
+# Docker Compose - SPM247 Evaluations
 # VPM Solutions Platform
 # ==========================================
 
 version: '3.8'
 
 services:
-  # Base de datos PostgreSQL
+  # PostgreSQL Database
   db:
     image: postgres:16-alpine
     container_name: spm247_db
     restart: always
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: ${DB_PASSWORD:-cambiar_esta_contrasena}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-change_this_password}
       POSTGRES_DB: spm247_evaluations
     ports:
       - '5432:5432'
@@ -25,7 +25,7 @@ services:
       timeout: 5s
       retries: 5
 
-  # Aplicación Web
+  # Web Application
   app:
     build:
       context: .
@@ -35,8 +35,8 @@ services:
     ports:
       - '3000:3000'
     environment:
-      DATABASE_URL: postgresql://postgres:${DB_PASSWORD:-cambiar_esta_contrasena}@db:5432/spm247_evaluations
-      JWT_SECRET: ${JWT_SECRET:-cambiar_esta_clave_secreta}
+      DATABASE_URL: postgresql://postgres:${DB_PASSWORD:-change_this_password}@db:5432/spm247_evaluations
+      JWT_SECRET: ${JWT_SECRET:-change_this_secret_key}
       NODE_ENV: production
       COMPANY_NAME: VPM Solutions
     depends_on:

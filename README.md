@@ -1,467 +1,467 @@
-# 📋 SPM247 Evaluaciones - VPM Solutions
+# 📋 SPM247 Evaluations - VPM Solutions
 
-## Sistema de Evaluación de Desempeño de Empleados
+## Employee Performance Evaluation System
 
-Sistema web completo para la gestión y seguimiento de evaluaciones de desempeño de empleados de **VPM Solutions Platform**. Permite a supervisores, gerentes y administradores realizar evaluaciones periódicas, definir criterios personalizados y generar reportes de rendimiento.
-
----
-
-## 📑 Tabla de Contenidos
-
-- [Descripción del Proyecto](#-descripción-del-proyecto)
-- [Funcionalidades Principales](#-funcionalidades-principales)
-- [Stack Tecnológico](#-stack-tecnológico)
-- [Estructura del Proyecto](#-estructura-del-proyecto)
-- [Requisitos Previos](#-requisitos-previos)
-- [Configuración de Variables de Entorno](#-configuración-de-variables-de-entorno)
-- [Instrucciones de Despliegue](#-instrucciones-de-despliegue)
-  - [Opción 1: Despliegue con Docker (Recomendado)](#opción-1-despliegue-con-docker-recomendado)
-  - [Opción 2: Despliegue Manual](#opción-2-despliegue-manual)
-- [Configuración de Base de Datos](#-configuración-de-base-de-datos)
-- [Acceso Inicial al Sistema](#-acceso-inicial-al-sistema)
-- [Roles y Permisos](#-roles-y-permisos)
-- [Mantenimiento](#-mantenimiento)
-- [Solución de Problemas](#-solución-de-problemas)
+A complete web system for managing and tracking employee performance evaluations at **VPM Solutions Platform**. It enables supervisors, managers, and administrators to conduct periodic evaluations, define custom criteria, and generate performance reports.
 
 ---
 
-## 📖 Descripción del Proyecto
+## 📑 Table of Contents
 
-**SPM247 Evaluaciones** es una aplicación web desarrollada para VPM Solutions que permite:
-
-- Realizar evaluaciones de desempeño de empleados de forma periódica
-- Definir criterios de evaluación personalizados con pesos ponderados
-- Gestionar departamentos, empleados y períodos de evaluación
-- Visualizar estadísticas y reportes del rendimiento organizacional
-- Controlar acceso basado en roles (Administrador, Gerente, Supervisor, Empleado)
-
-El sistema soporta múltiples tipos de evaluación:
-- **Evaluación de Supervisor**: El supervisor evalúa a su subordinado
-- **Autoevaluación**: El empleado se evalúa a sí mismo
-- **Evaluación de Pares**: Evaluación entre compañeros del mismo nivel
-- **Evaluación Subordinada**: Evaluación del subordinado hacia su supervisor
+- [Project Description](#-project-description)
+- [Key Features](#-key-features)
+- [Technology Stack](#-technology-stack)
+- [Project Structure](#-project-structure)
+- [Prerequisites](#-prerequisites)
+- [Environment Variables Configuration](#-environment-variables-configuration)
+- [Deployment Instructions](#-deployment-instructions)
+  - [Option 1: Docker Deployment (Recommended)](#option-1-docker-deployment-recommended)
+  - [Option 2: Manual Deployment](#option-2-manual-deployment)
+- [Database Configuration](#-database-configuration)
+- [Initial System Access](#-initial-system-access)
+- [Roles and Permissions](#-roles-and-permissions)
+- [Maintenance](#-maintenance)
+- [Troubleshooting](#-troubleshooting)
 
 ---
 
-## ✨ Funcionalidades Principales
+## 📖 Project Description
 
-| Módulo | Descripción |
+**SPM247 Evaluations** is a web application developed for VPM Solutions that allows:
+
+- Conducting periodic employee performance evaluations
+- Defining custom evaluation criteria with weighted scores
+- Managing departments, employees, and evaluation periods
+- Viewing statistics and organizational performance reports
+- Role-based access control (Administrator, Manager, Supervisor, Employee)
+
+The system supports multiple evaluation types:
+- **Supervisor Evaluation**: The supervisor evaluates their subordinate
+- **Self-Evaluation**: The employee evaluates themselves
+- **Peer Evaluation**: Evaluation between colleagues at the same level
+- **Subordinate Evaluation**: The subordinate evaluates their supervisor
+
+---
+
+## ✨ Key Features
+
+| Module | Description |
 |--------|-------------|
-| 🔐 **Autenticación** | Inicio de sesión seguro con JWT y cookies HttpOnly |
-| 📊 **Dashboard** | Panel principal con estadísticas generales |
-| 📝 **Evaluaciones** | Crear, editar y completar evaluaciones con puntuación ponderada |
-| 👥 **Empleados** | Directorio completo de empleados con roles y departamentos |
-| 🏢 **Departamentos** | Gestión de departamentos de la empresa |
-| 📅 **Períodos** | Gestión de períodos de evaluación (semestral, anual, etc.) |
-| ✅ **Criterios** | Definición de criterios de evaluación por categoría |
-| 📈 **Reportes** | Estadísticas y métricas de rendimiento |
+| 🔐 **Authentication** | Secure login with JWT and HttpOnly cookies |
+| 📊 **Dashboard** | Main panel with general statistics |
+| 📝 **Evaluations** | Create, edit, and complete evaluations with weighted scoring |
+| 👥 **Employees** | Complete employee directory with roles and departments |
+| 🏢 **Departments** | Company department management |
+| 📅 **Periods** | Evaluation period management (semester, annual, etc.) |
+| ✅ **Criteria** | Definition of evaluation criteria by category |
+| 📈 **Reports** | Performance statistics and metrics |
 
 ---
 
-## 🛠 Stack Tecnológico
+## 🛠 Technology Stack
 
-| Tecnología | Versión | Uso |
-|-----------|---------|-----|
-| **Next.js** | 14.2 | Framework web React (App Router) |
-| **React** | 18.3 | Librería de interfaz de usuario |
-| **TypeScript** | 5.4 | Tipado estático |
-| **Tailwind CSS** | 3.4 | Framework de estilos CSS |
-| **Prisma ORM** | 5.14 | ORM para base de datos |
-| **PostgreSQL** | 16 | Base de datos relacional |
-| **Jose (JWT)** | 5.3 | Autenticación con JSON Web Tokens |
-| **Radix UI** | - | Componentes de interfaz accesibles |
-| **Lucide React** | - | Iconografía |
-| **Docker** | - | Contenedorización para despliegue |
+| Technology | Version | Usage |
+|-----------|---------|-------|
+| **Next.js** | 14.2 | React web framework (App Router) |
+| **React** | 18.3 | User interface library |
+| **TypeScript** | 5.4 | Static typing |
+| **Tailwind CSS** | 3.4 | CSS styling framework |
+| **Prisma ORM** | 5.14 | Database ORM |
+| **PostgreSQL** | 16 | Relational database |
+| **Jose (JWT)** | 5.3 | JSON Web Token authentication |
+| **Radix UI** | - | Accessible UI components |
+| **Lucide React** | - | Iconography |
+| **Docker** | - | Containerization for deployment |
 
 ---
 
-## 📁 Estructura del Proyecto
+## 📁 Project Structure
 
 ```
 spm247-evaluations/
 ├── prisma/
-│   ├── schema.prisma          # Esquema de base de datos
-│   ├── seed.ts                # Datos iniciales (seed)
-│   └── migrations/            # Migraciones de BD
-├── public/                    # Archivos estáticos
+│   ├── schema.prisma          # Database schema
+│   ├── seed.ts                # Initial data (seed)
+│   └── migrations/            # Database migrations
+├── public/                    # Static files
 ├── src/
 │   ├── app/
-│   │   ├── api/               # Rutas de API (Backend)
-│   │   │   ├── auth/          # Autenticación (login/logout)
-│   │   │   ├── evaluations/   # CRUD evaluaciones
-│   │   │   ├── employees/     # CRUD empleados
-│   │   │   ├── departments/   # CRUD departamentos
-│   │   │   ├── periods/       # CRUD períodos
-│   │   │   ├── criteria/      # CRUD criterios
-│   │   │   └── dashboard/     # Estadísticas
-│   │   ├── login/             # Página de inicio de sesión
-│   │   └── (dashboard)/       # Páginas del panel principal
-│   │       ├── evaluaciones/
-│   │       ├── empleados/
-│   │       ├── departamentos/
-│   │       ├── periodos/
-│   │       ├── criterios/
-│   │       └── reportes/
-│   ├── components/            # Componentes reutilizables
-│   │   └── ui/                # Componentes de interfaz
-│   ├── lib/                   # Utilidades y configuración
-│   │   ├── prisma.ts          # Cliente de Prisma
-│   │   ├── auth.ts            # Lógica de autenticación
-│   │   └── utils.ts           # Funciones utilitarias
-│   ├── types/                 # Definiciones de tipos TypeScript
-│   └── middleware.ts          # Middleware de autenticación
-├── .env.example               # Ejemplo de variables de entorno
-├── docker-compose.yml         # Configuración Docker Compose
-├── Dockerfile                 # Imagen Docker de la aplicación
-├── package.json               # Dependencias del proyecto
-├── tailwind.config.ts         # Configuración de Tailwind CSS
-└── tsconfig.json              # Configuración de TypeScript
+│   │   ├── api/               # API Routes (Backend)
+│   │   │   ├── auth/          # Authentication (login/logout)
+│   │   │   ├── evaluations/   # Evaluations CRUD
+│   │   │   ├── employees/     # Employees CRUD
+│   │   │   ├── departments/   # Departments CRUD
+│   │   │   ├── periods/       # Periods CRUD
+│   │   │   ├── criteria/      # Criteria CRUD
+│   │   │   └── dashboard/     # Statistics
+│   │   ├── login/             # Login page
+│   │   └── (dashboard)/       # Main dashboard pages
+│   │       ├── evaluations/
+│   │       ├── employees/
+│   │       ├── departments/
+│   │       ├── periods/
+│   │       ├── criteria/
+│   │       └── reports/
+│   ├── components/            # Reusable components
+│   │   └── ui/                # UI components
+│   ├── lib/                   # Utilities and configuration
+│   │   ├── prisma.ts          # Prisma client
+│   │   ├── auth.ts            # Authentication logic
+│   │   └── utils.ts           # Utility functions
+│   ├── types/                 # TypeScript type definitions
+│   └── middleware.ts          # Authentication middleware
+├── .env.example               # Environment variables example
+├── docker-compose.yml         # Docker Compose configuration
+├── Dockerfile                 # Application Docker image
+├── package.json               # Project dependencies
+├── tailwind.config.ts         # Tailwind CSS configuration
+└── tsconfig.json              # TypeScript configuration
 ```
 
 ---
 
-## 📋 Requisitos Previos
+## 📋 Prerequisites
 
-### Para despliegue con Docker (Recomendado):
-- **Docker** versión 20.10 o superior
-- **Docker Compose** versión 2.0 o superior
-- **Git** para clonar el repositorio
-- Mínimo **2 GB de RAM** disponible en el servidor
-- Puerto **3000** disponible (aplicación)
-- Puerto **5432** disponible (base de datos PostgreSQL)
+### For Docker deployment (Recommended):
+- **Docker** version 20.10 or higher
+- **Docker Compose** version 2.0 or higher
+- **Git** to clone the repository
+- Minimum **2 GB of RAM** available on the server
+- Port **3000** available (application)
+- Port **5432** available (PostgreSQL database)
 
-### Para despliegue manual:
-- **Node.js** versión 18.17 o superior (recomendado: 20 LTS)
-- **npm** versión 9 o superior
-- **PostgreSQL** versión 14 o superior
-- **Git** para clonar el repositorio
-- Mínimo **1 GB de RAM** disponible
+### For manual deployment:
+- **Node.js** version 18.17 or higher (recommended: 20 LTS)
+- **npm** version 9 or higher
+- **PostgreSQL** version 14 or higher
+- **Git** to clone the repository
+- Minimum **1 GB of RAM** available
 
 ---
 
-## 🔧 Configuración de Variables de Entorno
+## 🔧 Environment Variables Configuration
 
-1. Copiar el archivo de ejemplo:
+1. Copy the example file:
 ```bash
 cp .env.example .env
 ```
 
-2. Editar el archivo `.env` con los valores de producción:
+2. Edit the `.env` file with production values:
 
 ```env
-# URL de conexión a PostgreSQL
-DATABASE_URL="postgresql://postgres:TU_CONTRASEÑA_SEGURA@localhost:5432/spm247_evaluations"
+# PostgreSQL connection URL
+DATABASE_URL="postgresql://postgres:YOUR_SECURE_PASSWORD@localhost:5432/spm247_evaluations"
 
-# Clave secreta para JWT (IMPORTANTE: cambiar en producción)
-# Generar con: openssl rand -base64 64
-JWT_SECRET="CLAVE_SECRETA_LARGA_Y_ALEATORIA"
+# Secret key for JWT (IMPORTANT: change in production)
+# Generate with: openssl rand -base64 64
+JWT_SECRET="LONG_RANDOM_SECRET_KEY"
 
-# Entorno de ejecución
+# Runtime environment
 NODE_ENV="production"
 
-# Puerto del servidor
+# Server port
 PORT=3000
 
-# Nombre de la empresa
+# Company name
 COMPANY_NAME="VPM Solutions"
 ```
 
-> ⚠️ **IMPORTANTE**: Nunca utilice las claves de ejemplo en producción. Genere claves seguras y únicas para cada entorno.
+> ⚠️ **IMPORTANT**: Never use example keys in production. Generate secure and unique keys for each environment.
 
 ---
 
-## 🚀 Instrucciones de Despliegue
+## 🚀 Deployment Instructions
 
-### Opción 1: Despliegue con Docker (Recomendado)
+### Option 1: Docker Deployment (Recommended)
 
-Esta es la forma más sencilla y recomendada para desplegar en un servidor privado.
+This is the simplest and recommended way to deploy on a private server.
 
-#### Paso 1: Clonar el repositorio
+#### Step 1: Clone the repository
 ```bash
-git clone https://github.com/TU_USUARIO/spm247-evaluations.git
+git clone https://github.com/YOUR_USERNAME/spm247-evaluations.git
 cd spm247-evaluations
 ```
 
-#### Paso 2: Configurar variables de entorno
+#### Step 2: Configure environment variables
 ```bash
-# Crear archivo de entorno
+# Create environment file
 cp .env.example .env
 
-# Editar con los valores de producción
+# Edit with production values
 nano .env
 ```
 
-Asegúrese de configurar:
-- `DB_PASSWORD`: Contraseña segura para PostgreSQL
-- `JWT_SECRET`: Clave secreta para tokens JWT
+Make sure to configure:
+- `DB_PASSWORD`: Secure password for PostgreSQL
+- `JWT_SECRET`: Secret key for JWT tokens
 
-#### Paso 3: Construir e iniciar los contenedores
+#### Step 3: Build and start the containers
 ```bash
-# Establecer variables de entorno para Docker Compose
-export DB_PASSWORD="tu_contraseña_segura_postgres"
-export JWT_SECRET="tu_clave_jwt_secreta"
+# Set environment variables for Docker Compose
+export DB_PASSWORD="your_secure_postgres_password"
+export JWT_SECRET="your_jwt_secret_key"
 
-# Construir e iniciar
+# Build and start
 docker compose up -d --build
 ```
 
-#### Paso 4: Ejecutar migraciones de base de datos
+#### Step 4: Run database migrations
 ```bash
-# Ejecutar migraciones
+# Run migrations
 docker compose exec app npx prisma migrate deploy
 
-# Cargar datos iniciales (usuario admin, criterios, etc.)
+# Load initial data (admin user, criteria, etc.)
 docker compose exec app npx prisma db seed
 ```
 
-#### Paso 5: Verificar el despliegue
+#### Step 5: Verify the deployment
 ```bash
-# Verificar que los contenedores estén corriendo
+# Verify that containers are running
 docker compose ps
 
-# Ver los logs
+# View logs
 docker compose logs -f app
 ```
 
-La aplicación estará disponible en: `http://IP_DEL_SERVIDOR:3000`
+The application will be available at: `http://SERVER_IP:3000`
 
 ---
 
-### Opción 2: Despliegue Manual
+### Option 2: Manual Deployment
 
-#### Paso 1: Clonar el repositorio
+#### Step 1: Clone the repository
 ```bash
-git clone https://github.com/TU_USUARIO/spm247-evaluations.git
+git clone https://github.com/YOUR_USERNAME/spm247-evaluations.git
 cd spm247-evaluations
 ```
 
-#### Paso 2: Instalar dependencias
+#### Step 2: Install dependencies
 ```bash
 npm ci
 ```
 
-#### Paso 3: Configurar la base de datos PostgreSQL
+#### Step 3: Configure the PostgreSQL database
 
-Asegúrese de tener PostgreSQL instalado y ejecutándose:
+Make sure PostgreSQL is installed and running:
 
 ```bash
-# Crear la base de datos
+# Create the database
 sudo -u postgres psql -c "CREATE DATABASE spm247_evaluations;"
 
-# Crear usuario (opcional, puede usar el usuario postgres)
-sudo -u postgres psql -c "CREATE USER spm247_user WITH PASSWORD 'tu_contraseña';"
+# Create user (optional, you can use the postgres user)
+sudo -u postgres psql -c "CREATE USER spm247_user WITH PASSWORD 'your_password';"
 sudo -u postgres psql -c "GRANT ALL PRIVILEGES ON DATABASE spm247_evaluations TO spm247_user;"
 ```
 
-#### Paso 4: Configurar variables de entorno
+#### Step 4: Configure environment variables
 ```bash
 cp .env.example .env
 nano .env
-# Actualizar DATABASE_URL con los datos de tu PostgreSQL
+# Update DATABASE_URL with your PostgreSQL details
 ```
 
-#### Paso 5: Ejecutar migraciones y seed
+#### Step 5: Run migrations and seed
 ```bash
-# Generar el cliente de Prisma
+# Generate the Prisma client
 npx prisma generate
 
-# Crear las tablas en la base de datos
+# Create the database tables
 npx prisma migrate deploy
 
-# Si es la primera vez, crear la migración inicial
+# If this is the first time, create the initial migration
 npx prisma migrate dev --name init
 
-# Cargar datos iniciales
+# Load initial data
 npx prisma db seed
 ```
 
-#### Paso 6: Construir la aplicación
+#### Step 6: Build the application
 ```bash
 npm run build
 ```
 
-#### Paso 7: Iniciar en modo producción
+#### Step 7: Start in production mode
 ```bash
 npm run start
 ```
 
-#### Paso 8 (Opcional): Configurar como servicio del sistema
+#### Step 8 (Optional): Configure as a system service
 
-Crear archivo de servicio systemd para que la aplicación se ejecute automáticamente:
+Create a systemd service file so the application runs automatically:
 
 ```bash
 sudo nano /etc/systemd/system/spm247-evaluations.service
 ```
 
-Contenido del archivo:
+File contents:
 ```ini
 [Unit]
-Description=SPM247 Evaluaciones - VPM Solutions
+Description=SPM247 Evaluations - VPM Solutions
 After=network.target postgresql.service
 
 [Service]
 Type=simple
 User=www-data
-WorkingDirectory=/ruta/a/spm247-evaluations
+WorkingDirectory=/path/to/spm247-evaluations
 ExecStart=/usr/bin/node .next/standalone/server.js
 Restart=on-failure
 RestartSec=10
 Environment=NODE_ENV=production
 Environment=PORT=3000
-EnvironmentFile=/ruta/a/spm247-evaluations/.env
+EnvironmentFile=/path/to/spm247-evaluations/.env
 
 [Install]
 WantedBy=multi-user.target
 ```
 
 ```bash
-# Habilitar e iniciar el servicio
+# Enable and start the service
 sudo systemctl daemon-reload
 sudo systemctl enable spm247-evaluations
 sudo systemctl start spm247-evaluations
 
-# Verificar estado
+# Check status
 sudo systemctl status spm247-evaluations
 ```
 
 ---
 
-## 🗄 Configuración de Base de Datos
+## 🗄 Database Configuration
 
-### Esquema de la Base de Datos
+### Database Schema
 
-La base de datos incluye las siguientes tablas:
+The database includes the following tables:
 
-| Tabla | Descripción |
+| Table | Description |
 |-------|-------------|
-| `users` | Usuarios del sistema (empleados, supervisores, administradores) |
-| `departments` | Departamentos de la empresa |
-| `evaluation_periods` | Períodos de evaluación |
-| `evaluation_criteria` | Criterios de evaluación con pesos y categorías |
-| `evaluations` | Evaluaciones realizadas |
-| `evaluation_scores` | Puntuaciones individuales por criterio |
+| `users` | System users (employees, supervisors, administrators) |
+| `departments` | Company departments |
+| `evaluation_periods` | Evaluation periods |
+| `evaluation_criteria` | Evaluation criteria with weights and categories |
+| `evaluations` | Completed evaluations |
+| `evaluation_scores` | Individual scores per criterion |
 
-### Comandos Útiles de Base de Datos
+### Useful Database Commands
 
 ```bash
-# Ver el estado de las migraciones
+# View migration status
 npx prisma migrate status
 
-# Crear nueva migración después de cambios al esquema
-npx prisma migrate dev --name descripcion_del_cambio
+# Create new migration after schema changes
+npx prisma migrate dev --name change_description
 
-# Aplicar migraciones en producción
+# Apply migrations in production
 npx prisma migrate deploy
 
-# Abrir Prisma Studio (interfaz visual para la BD)
+# Open Prisma Studio (visual database interface)
 npx prisma studio
 
-# Resetear la base de datos (¡CUIDADO! Borra todos los datos)
+# Reset the database (CAUTION! Deletes all data)
 npx prisma migrate reset
 ```
 
 ---
 
-## 🔑 Acceso Inicial al Sistema
+## 🔑 Initial System Access
 
-Después de ejecutar el seed, se crea un usuario administrador por defecto:
+After running the seed, a default administrator user is created:
 
-| Campo | Valor |
+| Field | Value |
 |-------|-------|
-| **Correo** | `admin@vpmsolutions.com` |
-| **Contraseña** | `Admin123!` |
-| **Rol** | Administrador |
+| **Email** | `admin@vpmsolutions.com` |
+| **Password** | `Admin123!` |
+| **Role** | Administrator |
 
-> ⚠️ **IMPORTANTE**: Cambie la contraseña del administrador inmediatamente después del primer inicio de sesión en producción.
-
----
-
-## 👥 Roles y Permisos
-
-| Rol | Permisos |
-|-----|----------|
-| **ADMIN** | Acceso total. Gestión de usuarios, departamentos, criterios y todos los módulos |
-| **MANAGER** | Crear evaluaciones, gestionar empleados de su área, ver reportes generales |
-| **SUPERVISOR** | Crear y completar evaluaciones de sus subordinados |
-| **EMPLOYEE** | Ver sus propias evaluaciones, realizar autoevaluaciones |
+> ⚠️ **IMPORTANT**: Change the administrator password immediately after the first login in production.
 
 ---
 
-## 🔧 Mantenimiento
+## 👥 Roles and Permissions
 
-### Respaldo de Base de Datos
+| Role | Permissions |
+|------|------------|
+| **ADMIN** | Full access. User, department, criteria, and all module management |
+| **MANAGER** | Create evaluations, manage employees in their area, view general reports |
+| **SUPERVISOR** | Create and complete evaluations for their subordinates |
+| **EMPLOYEE** | View their own evaluations, perform self-evaluations |
+
+---
+
+## 🔧 Maintenance
+
+### Database Backup
 ```bash
-# Con Docker
+# With Docker
 docker compose exec db pg_dump -U postgres spm247_evaluations > backup_$(date +%Y%m%d).sql
 
-# Sin Docker
+# Without Docker
 pg_dump -U postgres spm247_evaluations > backup_$(date +%Y%m%d).sql
 ```
 
-### Restaurar Base de Datos
+### Restore Database
 ```bash
-# Con Docker
-docker compose exec -T db psql -U postgres spm247_evaluations < backup_archivo.sql
+# With Docker
+docker compose exec -T db psql -U postgres spm247_evaluations < backup_file.sql
 
-# Sin Docker
-psql -U postgres spm247_evaluations < backup_archivo.sql
+# Without Docker
+psql -U postgres spm247_evaluations < backup_file.sql
 ```
 
-### Actualizar la Aplicación
+### Update the Application
 ```bash
-# Obtener últimos cambios
+# Get latest changes
 git pull origin main
 
-# Con Docker
+# With Docker
 docker compose down
 docker compose up -d --build
 docker compose exec app npx prisma migrate deploy
 
-# Sin Docker
+# Without Docker
 npm ci
 npx prisma migrate deploy
 npm run build
 sudo systemctl restart spm247-evaluations
 ```
 
-### Ver Logs
+### View Logs
 ```bash
-# Con Docker
+# With Docker
 docker compose logs -f app
 docker compose logs -f db
 
-# Con systemd
+# With systemd
 sudo journalctl -u spm247-evaluations -f
 ```
 
 ---
 
-## ❓ Solución de Problemas
+## ❓ Troubleshooting
 
-### Error de conexión a la base de datos
-- Verificar que PostgreSQL esté ejecutándose
-- Verificar que la variable `DATABASE_URL` sea correcta
-- Verificar que el puerto 5432 esté accesible
+### Database connection error
+- Verify that PostgreSQL is running
+- Verify that the `DATABASE_URL` variable is correct
+- Verify that port 5432 is accessible
 
-### Error "No autorizado"
-- Verificar que la variable `JWT_SECRET` esté configurada
-- Limpiar las cookies del navegador e iniciar sesión nuevamente
+### "Unauthorized" error
+- Verify that the `JWT_SECRET` variable is configured
+- Clear browser cookies and sign in again
 
-### La aplicación no inicia
-- Verificar los logs: `docker compose logs app` o `journalctl -u spm247-evaluations`
-- Verificar que el puerto 3000 no esté en uso: `lsof -i :3000`
-- Verificar que las migraciones se ejecutaron correctamente
+### Application won't start
+- Check logs: `docker compose logs app` or `journalctl -u spm247-evaluations`
+- Verify that port 3000 is not in use: `lsof -i :3000`
+- Verify that migrations were run correctly
 
-### Error al construir la imagen Docker
-- Verificar que Docker tenga suficiente espacio en disco
-- Intentar reconstruir sin caché: `docker compose build --no-cache`
-
----
-
-## 📄 Licencia
-
-Proyecto privado de **VPM Solutions**. Todos los derechos reservados.
+### Docker image build error
+- Verify that Docker has enough disk space
+- Try rebuilding without cache: `docker compose build --no-cache`
 
 ---
 
-*Desarrollado para VPM Solutions Platform © 2026*
+## 📄 License
+
+Private project of **VPM Solutions**. All rights reserved.
+
+---
+
+*Developed for VPM Solutions Platform © 2026*

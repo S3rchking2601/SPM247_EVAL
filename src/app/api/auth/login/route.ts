@@ -9,7 +9,7 @@ export async function POST(request: NextRequest) {
 
     if (!email || !password) {
       return NextResponse.json(
-        { error: 'Correo y contraseña son requeridos' },
+        { error: 'Email and password are required' },
         { status: 400 }
       );
     }
@@ -20,7 +20,7 @@ export async function POST(request: NextRequest) {
 
     if (!user || !user.active) {
       return NextResponse.json(
-        { error: 'Credenciales inválidas' },
+        { error: 'Invalid credentials' },
         { status: 401 }
       );
     }
@@ -28,7 +28,7 @@ export async function POST(request: NextRequest) {
     const isValid = await bcrypt.compare(password, user.password);
     if (!isValid) {
       return NextResponse.json(
-        { error: 'Credenciales inválidas' },
+        { error: 'Invalid credentials' },
         { status: 401 }
       );
     }
@@ -51,9 +51,9 @@ export async function POST(request: NextRequest) {
       },
     });
   } catch (error) {
-    console.error('Error en login:', error);
+    console.error('Login error:', error);
     return NextResponse.json(
-      { error: 'Error interno del servidor' },
+      { error: 'Internal server error' },
       { status: 500 }
     );
   }

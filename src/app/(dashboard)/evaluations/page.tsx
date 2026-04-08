@@ -9,7 +9,7 @@ import { Plus, Eye, ClipboardCheck, TrendingUp, Clock, CheckCircle } from 'lucid
 import { formatDate, getStatusLabel, getStatusColor, getScoreColor, formatScore, getScoreLabel } from '@/lib/utils';
 import type { Evaluation, DashboardStats } from '@/types';
 
-export default function EvaluacionesPage() {
+export default function EvaluationsPage() {
   const [evaluations, setEvaluations] = useState<Evaluation[]>([]);
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [loading, setLoading] = useState(true);
@@ -26,7 +26,7 @@ export default function EvaluacionesPage() {
         setEvaluations(Array.isArray(evalData) ? evalData : []);
         setStats(statsData);
       } catch (error) {
-        console.error('Error cargando datos:', error);
+        console.error('Error loading data:', error);
       } finally {
         setLoading(false);
       }
@@ -37,7 +37,7 @@ export default function EvaluacionesPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="text-muted-foreground">Cargando...</div>
+        <div className="text-muted-foreground">Loading...</div>
       </div>
     );
   }
@@ -46,21 +46,21 @@ export default function EvaluacionesPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight">Evaluaciones</h2>
+          <h2 className="text-3xl font-bold tracking-tight">Evaluations</h2>
           <p className="text-muted-foreground">
-            Gestiona las evaluaciones de desempeño de los empleados
+            Manage employee performance evaluations
           </p>
         </div>
         <Button>
-          <Plus className="mr-2 h-4 w-4" /> Nueva Evaluación
+          <Plus className="mr-2 h-4 w-4" /> New Evaluation
         </Button>
       </div>
 
-      {/* Tarjetas de estadísticas */}
+      {/* Statistics Cards */}
       <div className="grid gap-4 md:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Evaluaciones</CardTitle>
+            <CardTitle className="text-sm font-medium">Total Evaluations</CardTitle>
             <ClipboardCheck className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -69,7 +69,7 @@ export default function EvaluacionesPage() {
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Completadas</CardTitle>
+            <CardTitle className="text-sm font-medium">Completed</CardTitle>
             <CheckCircle className="h-4 w-4 text-green-600" />
           </CardHeader>
           <CardContent>
@@ -78,7 +78,7 @@ export default function EvaluacionesPage() {
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Pendientes</CardTitle>
+            <CardTitle className="text-sm font-medium">Pending</CardTitle>
             <Clock className="h-4 w-4 text-yellow-600" />
           </CardHeader>
           <CardContent>
@@ -87,7 +87,7 @@ export default function EvaluacionesPage() {
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Promedio General</CardTitle>
+            <CardTitle className="text-sm font-medium">Overall Average</CardTitle>
             <TrendingUp className="h-4 w-4 text-blue-600" />
           </CardHeader>
           <CardContent>
@@ -101,28 +101,28 @@ export default function EvaluacionesPage() {
         </Card>
       </div>
 
-      {/* Tabla de evaluaciones */}
+      {/* Evaluations Table */}
       <Card>
         <CardHeader>
-          <CardTitle>Listado de Evaluaciones</CardTitle>
-          <CardDescription>Todas las evaluaciones realizadas en el periodo activo</CardDescription>
+          <CardTitle>Evaluation List</CardTitle>
+          <CardDescription>All evaluations conducted during the active period</CardDescription>
         </CardHeader>
         <CardContent>
           {evaluations.length === 0 ? (
             <div className="text-center py-10 text-muted-foreground">
-              No hay evaluaciones registradas aún. Haz clic en "Nueva Evaluación" para comenzar.
+              No evaluations recorded yet. Click "New Evaluation" to get started.
             </div>
           ) : (
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Evaluado</TableHead>
-                  <TableHead>Evaluador</TableHead>
-                  <TableHead>Tipo</TableHead>
-                  <TableHead>Estado</TableHead>
-                  <TableHead>Puntuación</TableHead>
-                  <TableHead>Fecha</TableHead>
-                  <TableHead>Acciones</TableHead>
+                  <TableHead>Employee</TableHead>
+                  <TableHead>Evaluator</TableHead>
+                  <TableHead>Type</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead>Score</TableHead>
+                  <TableHead>Date</TableHead>
+                  <TableHead>Actions</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>

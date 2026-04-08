@@ -9,7 +9,7 @@ import { Plus, Calendar } from 'lucide-react';
 import { formatDate } from '@/lib/utils';
 import type { EvaluationPeriod } from '@/types';
 
-export default function PeriodosPage() {
+export default function PeriodsPage() {
   const [periods, setPeriods] = useState<EvaluationPeriod[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -22,32 +22,32 @@ export default function PeriodosPage() {
   }, []);
 
   if (loading) {
-    return <div className="flex items-center justify-center h-64"><div className="text-muted-foreground">Cargando...</div></div>;
+    return <div className="flex items-center justify-center h-64"><div className="text-muted-foreground">Loading...</div></div>;
   }
 
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight">Períodos de Evaluación</h2>
-          <p className="text-muted-foreground">Gestiona los períodos de evaluación</p>
+          <h2 className="text-3xl font-bold tracking-tight">Evaluation Periods</h2>
+          <p className="text-muted-foreground">Manage evaluation periods</p>
         </div>
-        <Button><Plus className="mr-2 h-4 w-4" /> Nuevo Período</Button>
+        <Button><Plus className="mr-2 h-4 w-4" /> New Period</Button>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle>Períodos Registrados</CardTitle>
-          <CardDescription>Todos los períodos de evaluación creados</CardDescription>
+          <CardTitle>Registered Periods</CardTitle>
+          <CardDescription>All evaluation periods created</CardDescription>
         </CardHeader>
         <CardContent>
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Nombre</TableHead>
-                <TableHead>Fecha Inicio</TableHead>
-                <TableHead>Fecha Fin</TableHead>
-                <TableHead>Estado</TableHead>
+                <TableHead>Name</TableHead>
+                <TableHead>Start Date</TableHead>
+                <TableHead>End Date</TableHead>
+                <TableHead>Status</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -63,7 +63,7 @@ export default function PeriodosPage() {
                   <TableCell>{formatDate(period.endDate)}</TableCell>
                   <TableCell>
                     <Badge className={period.active ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-700'}>
-                      {period.active ? 'Activo' : 'Inactivo'}
+                      {period.active ? 'Active' : 'Inactive'}
                     </Badge>
                   </TableCell>
                 </TableRow>

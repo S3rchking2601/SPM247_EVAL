@@ -28,14 +28,14 @@ export default function LoginPage() {
       const data = await res.json();
 
       if (!res.ok) {
-        setError(data.error || 'Error al iniciar sesión');
+        setError(data.error || 'Failed to sign in');
         return;
       }
 
-      router.push('/evaluaciones');
+      router.push('/evaluations');
       router.refresh();
     } catch {
-      setError('Error de conexión. Intente nuevamente.');
+      setError('Connection error. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -48,9 +48,9 @@ export default function LoginPage() {
           <div className="mx-auto mb-4 h-16 w-16 rounded-full bg-primary flex items-center justify-center">
             <span className="text-2xl font-bold text-white">VPM</span>
           </div>
-          <CardTitle className="text-2xl">SPM247 Evaluaciones</CardTitle>
+          <CardTitle className="text-2xl">SPM247 Evaluations</CardTitle>
           <CardDescription>
-            Sistema de Evaluación de Desempeño - VPM Solutions
+            Employee Performance Evaluation System - VPM Solutions
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -62,12 +62,12 @@ export default function LoginPage() {
             )}
             <div className="space-y-2">
               <label htmlFor="email" className="text-sm font-medium">
-                Correo Electrónico
+                Email Address
               </label>
               <Input
                 id="email"
                 type="email"
-                placeholder="usuario@vpmsolutions.com"
+                placeholder="user@vpmsolutions.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
@@ -75,7 +75,7 @@ export default function LoginPage() {
             </div>
             <div className="space-y-2">
               <label htmlFor="password" className="text-sm font-medium">
-                Contraseña
+                Password
               </label>
               <Input
                 id="password"
@@ -87,7 +87,7 @@ export default function LoginPage() {
               />
             </div>
             <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? 'Iniciando sesión...' : 'Iniciar Sesión'}
+              {loading ? 'Signing in...' : 'Sign In'}
             </Button>
           </form>
         </CardContent>

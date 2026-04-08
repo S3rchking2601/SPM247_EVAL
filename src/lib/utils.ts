@@ -6,7 +6,7 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 export function formatDate(date: Date | string): string {
-  return new Intl.DateTimeFormat('es-ES', {
+  return new Intl.DateTimeFormat('en-US', {
     day: '2-digit',
     month: 'long',
     year: 'numeric',
@@ -26,20 +26,20 @@ export function getScoreColor(score: number): string {
 }
 
 export function getScoreLabel(score: number): string {
-  if (score >= 4.5) return 'Excelente';
-  if (score >= 3.5) return 'Bueno';
-  if (score >= 2.5) return 'Satisfactorio';
-  if (score >= 1.5) return 'Necesita Mejorar';
-  return 'Insuficiente';
+  if (score >= 4.5) return 'Excellent';
+  if (score >= 3.5) return 'Good';
+  if (score >= 2.5) return 'Satisfactory';
+  if (score >= 1.5) return 'Needs Improvement';
+  return 'Unsatisfactory';
 }
 
 export function getStatusLabel(status: string): string {
   const labels: Record<string, string> = {
-    DRAFT: 'Borrador',
-    IN_PROGRESS: 'En Progreso',
-    COMPLETED: 'Completada',
-    REVIEWED: 'Revisada',
-    ARCHIVED: 'Archivada',
+    DRAFT: 'Draft',
+    IN_PROGRESS: 'In Progress',
+    COMPLETED: 'Completed',
+    REVIEWED: 'Reviewed',
+    ARCHIVED: 'Archived',
   };
   return labels[status] || status;
 }
@@ -57,10 +57,10 @@ export function getStatusColor(status: string): string {
 
 export function getRoleLabel(role: string): string {
   const labels: Record<string, string> = {
-    ADMIN: 'Administrador',
-    MANAGER: 'Gerente',
+    ADMIN: 'Administrator',
+    MANAGER: 'Manager',
     SUPERVISOR: 'Supervisor',
-    EMPLOYEE: 'Empleado',
+    EMPLOYEE: 'Employee',
   };
   return labels[role] || role;
 }

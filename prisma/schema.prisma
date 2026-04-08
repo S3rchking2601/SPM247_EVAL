@@ -1,0 +1,146 @@
+// ==========================================
+// Esquema de Base de Datos
+// SPM247 Evaluaciones - VPM Solutions
+// ==========================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---- Modelo de Usuario ----
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      Role     @default(EMPLOYEE)
+  position  String?
+  department String?
+  avatarUrl String?
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relaciones
+  evaluationsGiven    Evaluation[] @relation("EvaluatorRelation")
+  evaluationsReceived Evaluation[] @relation("EvaluatedRelation")
+  department_rel      Department?  @relation(fields: [departmentId], references: [id])
+  departmentId        String?
+
+  @@map("users")
+}
+
+// ---- Modelo de Departamento ----
+model Department {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  users       User[]
+  criteria    EvaluationCriteria[]
+
+  @@map("departments")
+}
+
+// ---- Modelo de Periodo de Evaluación ----
+model EvaluationPeriod {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  startDate   DateTime
+  endDate     DateTime
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  evaluations Evaluation[]
+
+  @@map("evaluation_periods")
+}
+
+// ---- Modelo de Criterio de Evaluación ----
+model EvaluationCriteria {
+  id           String   @id @default(cuid())
+  name         String
+  description  String?
+  category     String
+  weight       Float    @default(1.0)
+  maxScore     Int      @default(5)
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  department   Department? @relation(fields: [departmentId], references: [id])
+  departmentId String?
+  scores       EvaluationScore[]
+
+  @@map("evaluation_criteria")
+}
+
+// ---- Modelo de Evaluación ----
+model Evaluation {
+  id            String           @id @default(cuid())
+  status        EvaluationStatus @default(DRAFT)
+  type          EvaluationType   @default(SUPERVISOR)
+  overallScore  Float?
+  comments      String?
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+  completedAt   DateTime?
+
+  evaluator     User             @relation("EvaluatorRelation", fields: [evaluatorId], references: [id])
+  evaluatorId   String
+  evaluated     User             @relation("EvaluatedRelation", fields: [evaluatedId], references: [id])
+  evaluatedId   String
+  period        EvaluationPeriod @relation(fields: [periodId], references: [id])
+  periodId      String
+  scores        EvaluationScore[]
+
+  @@map("evaluations")
+}
+
+// ---- Modelo de Puntuación Individual ----
+model EvaluationScore {
+  id           String   @id @default(cuid())
+  score        Int
+  comment      String?
+  createdAt    DateTime @default(now())
+
+  evaluation   Evaluation         @relation(fields: [evaluationId], references: [id], onDelete: Cascade)
+  evaluationId String
+  criteria     EvaluationCriteria @relation(fields: [criteriaId], references: [id])
+  criteriaId   String
+
+  @@unique([evaluationId, criteriaId])
+  @@map("evaluation_scores")
+}
+
+// ---- Enums ----
+enum Role {
+  ADMIN
+  MANAGER
+  SUPERVISOR
+  EMPLOYEE
+}
+
+enum EvaluationStatus {
+  DRAFT
+  IN_PROGRESS
+  COMPLETED
+  REVIEWED
+  ARCHIVED
+}
+
+enum EvaluationType {
+  SELF
+  SUPERVISOR
+  PEER
+  SUBORDINATE
+}
